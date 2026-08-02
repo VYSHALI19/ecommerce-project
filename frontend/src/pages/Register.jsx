@@ -34,13 +34,16 @@ function Register() {
 
     try {
       setLoading(true);
+      console.log("Registering user with API base:", API.defaults.baseURL);
       const response = await API.post("/auth/register", formData);
+      console.log("Registration response:", response.data);
       setSuccess(response.data.message || "Registration successful!");
       setFormData({ name: "", email: "", password: "" });
 
       setTimeout(() => navigate("/login"), 1000);
     } catch (err) {
-      setError(err.response?.data?.message || "Registration failed.");
+      console.error("Registration error:", err);
+      setError(err.response?.data?.message || err.message || "Registration failed.");
     } finally {
       setLoading(false);
     }

@@ -28,7 +28,9 @@ function Login() {
 
     try {
       setLoading(true);
+      console.log("Logging in with API base:", API.defaults.baseURL);
       const response = await API.post("/auth/login", formData);
+      console.log("Login response:", response.data);
 
       if (response.data.token) {
         login(response.data.token);
@@ -36,7 +38,8 @@ function Login() {
 
       navigate("/products");
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed.");
+      console.error("Login error:", err);
+      setError(err.response?.data?.message || err.message || "Login failed.");
     } finally {
       setLoading(false);
     }
